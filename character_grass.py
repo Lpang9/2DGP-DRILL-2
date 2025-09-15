@@ -1,18 +1,56 @@
 from pico2d import *
+import math
 
-open_canvas(400,300)
+open_canvas(800, 600)
 
 grass = load_image('grass.png')
 character = load_image('character.png')
 
-x = 800  # 시작 위치를 800으로 변경
-while (x > 0):   # x가 0보다 클 때까지
-    clear_canvas_now()
-    grass.draw_now(400,30)
-    character.draw_now(x,90)
-    x = x - 2    # x 값을 감소
-    delay(0.01)
+while True:
+    x, y = 400, 90
 
-delay(5)
+    while (x < 800):
+        clear_canvas_now()
+        grass.draw_now(400, 30)
+        character.draw_now(x, y)
+        x += 2
+        delay(0.01)
 
-close_canvas()
+    while (y < 600):
+        clear_canvas_now()
+        grass.draw_now(400, 30)
+        character.draw_now(x, y)
+        y += 2
+        delay(0.01)
+
+    while (x > 0):
+        clear_canvas_now()
+        grass.draw_now(400, 30)
+        character.draw_now(x, y)
+        x -= 2
+        delay(0.01)
+
+    while (y > 90):
+        clear_canvas_now()
+        grass.draw_now(400, 30)
+        character.draw_now(x, y)
+        y -= 2
+        delay(0.01)
+
+    while (x < 400):
+        clear_canvas_now()
+        grass.draw_now(400, 30)
+        character.draw_now(x, y)
+        x += 2
+        delay(0.01)
+
+    c_x, c_y = 400, 345
+    r = 255
+    for degree in range(270, 630, 2):
+        rad = math.radians(degree)
+        x = c_x + r * math.cos(rad)
+        y = c_y + r * math.sin(rad)
+        clear_canvas_now()
+        grass.draw_now(400, 30)
+        character.draw_now(int(x), int(y))
+        delay(0.01)
